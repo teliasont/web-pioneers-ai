@@ -73,3 +73,17 @@
 		@apply text-blue-600 underline;
 	}
 }
+
+
+/* Add hover effect to the PersonCard components */
+.home-pioneer-grid > article {
+    transition: transform 180ms ease;
+}
+
+.home-pioneer-grid > article:nth-child(odd):hover {
+    transform: scale(1.25) rotate(5deg);
+}
+
+.home-pioneer-grid > article:nth-child(even):hover {
+    transform: scale(1.25) rotate(-5deg);
+}
