@@ -87,3 +87,8 @@
 .home-pioneer-grid > article:nth-child(even):hover {
     transform: scale(1.25) rotate(-5deg);
 }
+
+.retro-kicker > a {
+	color: #e36a4c;
+	font-size: 10px;
+}

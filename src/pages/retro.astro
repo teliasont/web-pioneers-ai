@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PersonCard from '../components/PersonCard.astro';
+import { getSortedPioneers } from '../lib/pioneers';
+import { SITE_TITLE } from '../consts';
+
+const pioneers = await getSortedPioneers();
+---
+
+<BaseLayout title={SITE_TITLE}>
+	<div class="retro-page">
+		<div class="retro-shell">
+            <header class="retro-masthead">
+                <p class="mb-4  text-left underline italic retro-kicker text-sm">
+                    <a href="/index.html">
+                        ← Return to home
+                    </a>
+                </p>
+				<p class="retro-kicker">THE DIGITAL HISTORY PROJECT</p>
+				<h1>{SITE_TITLE}</h1>
+				<p class="retro-deck">Meet the people and ideas that helped shape the web.</p>
+				<div class="retro-status">
+					<span>ARCHIVE INDEX</span>
+					<span>{pioneers.length} PROFILES</span>
+				</div>
+			</header>
+
+			<section class="retro-content" aria-labelledby="retro-index-title">
+				<div class="retro-section-heading">
+					<h2 id="retro-index-title">People who shaped the web</h2>
+					<p>Browse the pioneers</p>
+				</div>
+
+				<div class="retro-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+					{pioneers.map(({ id, data }) => (
+						<PersonCard
+							name={data.title}
+							image={data.image.replace(/^\//, '')}
+							intro={data.intro}
+							href={`pioneers/${id}.html`}
+						/>
+					))}
+				</div>
+			</section>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.retro-page {
+		min-height: 100vh;
+		padding: clamp(1rem, 4vw, 3rem);
+		background-color: #d9eee2;
+		background-image: radial-gradient(#8db9a2 0.7px, transparent 0.7px);
+		background-size: 12px 12px;
+		color: #172b42;
+	}
+
+	.retro-shell {
+		max-width: 76rem;
+		margin-inline: auto;
+		overflow: hidden;
+		border: 3px solid #172b42;
+		background: #fff8e6;
+		box-shadow: 9px 9px 0 #e36a4c;
+	}
+
+	.retro-masthead {
+		padding: clamp(1.5rem, 6vw, 4.5rem);
+		border-bottom: 3px solid #172b42;
+		background: #172b42;
+		color: #fff8e6;
+	}
+
+	.retro-kicker,
+	.retro-status,
+	.retro-section-heading > p {
+		font-family: 'Courier New', monospace;
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.retro-kicker {
+		color: #c9ef74;
+	}
+
+	.retro-page h1 {
+		margin-block: 1.25rem 0.75rem;
+		color: #f5d66e;
+		font-size: clamp(3rem, 10vw, 7rem);
+		line-height: 0.95;
+		text-shadow: 4px 4px 0 #e36a4c;
+	}
+
+	.retro-deck {
+		max-width: 38rem;
+		color: #fff8e6;
+		font-size: clamp(1.05rem, 2vw, 1.35rem);
+	}
+
+	.retro-status {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 2rem;
+		padding-top: 1rem;
+		border-top: 1px dashed #8290a1;
+		color: #c9ef74;
+	}
+
+	.retro-content {
+		padding: clamp(1.25rem, 4vw, 3rem);
+	}
+
+	.retro-section-heading {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1.5rem;
+		padding-bottom: 0.75rem;
+		border-bottom: 2px dashed #8b8b73;
+	}
+
+	.retro-page h2 {
+		color: #172b42;
+		font-size: clamp(1.5rem, 3vw, 2rem);
+		text-transform: uppercase;
+	}
+
+	.retro-section-heading > p {
+		color: #a64c38;
+		text-align: right;
+	}
+
+	.retro-grid :global(article) {
+		border: 2px solid #172b42;
+		border-radius: 0;
+		background: #fffdf5;
+		box-shadow: 5px 5px 0 #172b42;
+		transition:
+			transform 160ms ease,
+			box-shadow 160ms ease;
+	}
+
+	.retro-grid :global(article:hover) {
+		transform: translate(-2px, -2px);
+		box-shadow: 7px 7px 0 #e36a4c;
+	}
+
+	.retro-grid :global(article img) {
+		border-bottom: 2px solid #172b42;
+	}
+
+	.retro-grid :global(article h2) {
+		color: #172b42;
+		text-transform: uppercase;
+	}
+
+	.retro-grid :global(article a) {
+		color: #a64c38;
+		font-weight: 700;
+	}
+
+	@media (max-width: 30rem) {
+		.retro-status {
+			font-size: 0.65rem;
+			letter-spacing: 0.06em;
+		}
+
+		.retro-section-heading {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 0.25rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.retro-grid :global(article) {
+			transition: none;
+		}
+	}
+</style>

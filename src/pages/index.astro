@@ -11,6 +11,12 @@ const pioneers = await getSortedPioneers();
 	<div class="max-w-5xl mx-auto p-6">
 		<h1 class="mb-8 text-center">{SITE_TITLE}</h1>
 
+		<p class="mb-8 text-center underline italic">
+			<a href="/retro.html">
+			Make it RETRO
+		</a>
+	</p>
+
 		<div class="home-pioneer-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 			{pioneers.map(({ id, data }) => (
 				<PersonCard
