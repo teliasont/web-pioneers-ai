@@ -10,6 +10,45 @@
 	p {
 		margin-block: 1em;
 	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: 'Tanker', Impact, sans-serif;
+		font-weight: 400;
+		line-height: 1.1;
+	}
+
+	h1 {
+		/* H1 from the robot */
+		/* font-size: clamp(3rem, 8vw, 5rem); */
+
+		/* H1 from the human (Me) */
+		font-size: 12rem;
+	}
+
+	h2 {
+		font-size: 2rem;
+	}
+
+	h3 {
+		font-size: 1.75rem;
+	}
+
+	h4 {
+		font-size: 1.5rem;
+	}
+
+	h5 {
+		font-size: 1.25rem;
+	}
+
+	h6 {
+		font-size: 1.125rem;
+	}
 }
 
 /* Rich text from Keystatic bios (the profile page wraps it in .bio).
@@ -19,10 +58,10 @@
 		margin-top: 0;
 	}
 	.bio h2 {
-		@apply mt-10 mb-3 text-2xl font-bold;
+		@apply mt-10 mb-3;
 	}
 	.bio h3 {
-		@apply mt-8 mb-2 text-xl font-semibold;
+		@apply mt-8 mb-2;
 	}
 	.bio ul {
 		@apply my-4 list-disc pl-6;

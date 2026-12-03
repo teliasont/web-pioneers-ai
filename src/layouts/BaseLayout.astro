@@ -16,6 +16,12 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="preconnect" href="https://api.fontshare.com" />
+		<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://api.fontshare.com/v2/css?f[]=tanker@400&amp;display=swap"
+		/>
 		<title>{pageTitle}</title>
 	</head>
 	<body class="bg-gray-50 text-gray-900">
